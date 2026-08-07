@@ -4,6 +4,8 @@ Official integration repository for [Pineify MCP](https://pineify.app/mcp), a ho
 
 Pineify MCP gives MCP-compatible AI clients access to structured, read-only financial tools. The hosted service is operated by Pineify; this repository contains public documentation and client configuration examples, not the hosted backend implementation.
 
+The current catalog contains 27 read-only tools across four groups.
+
 ## What it provides
 
 Pineify MCP runs as a remote Streamable HTTP endpoint:
@@ -21,26 +23,39 @@ It cannot place trades, modify brokerage positions, or change account state. Eve
 - `pine-script-syntax-checker` — validate TradingView Pine Script v6 and return normalized diagnostics.
 - `mql5-syntax-checker` — compile-check standalone MQL5 scripts or multi-file projects.
 - `ctrader-csharp-syntax-checker` — check cTrader C# cBots and indicators for compiler and API diagnostics.
+- `ninjascript-syntax-checker` — run an external static/API compile check on one NinjaTrader 8 Indicator or Strategy source.
 
 ### Stock research
 
-- `find-ai-stock-picks` — find a bounded ranked list of USA stock candidates.
-- `get-ai-stock-rating` — retrieve the latest rating and supporting metrics for one ticker.
+- `find-ai-stock-picks` — find a bounded ranked list of USA stock candidates for a supported strategy.
+- `get-ai-stock-rating` — retrieve the latest available rank, score breakdown, and supporting metrics for one ticker.
 - `get-stock-research-snapshot` — compare fundamentals, quality, growth, valuation, and expectations for up to five companies.
+- `research-stock` — combine bounded business, financial, valuation, technical, options-risk, activity, and catalyst facts for one exact US company or ADR.
 
 ### Market and flow analysis
 
-- `get-technical-analysis-snapshot` — read technical-analysis fields across supported timeframes.
-- `find-options-flow-alerts` — find recent unusual US options-flow alerts.
-- `get-option-contract-flow` — inspect prints and Greeks for an exact option contract.
-- `find-dark-pool-trades` — find recent large dark-pool prints.
-- `find-congress-trades` — find reported US congressional trade disclosures.
-- `get-market-tide` — read broad US options-flow direction and leading symbols.
-- `get-sector-flow-snapshot` — compare options flow across the supported sector universe.
+- `get-technical-analysis-snapshot` — read the latest technical-analysis fields for one supported ticker across up to four timeframes.
+- `find-options-flow-alerts` — find recent unusual US options-flow alerts for selected symbols or high-signal filters.
+- `get-option-contract-flow` — drill into recent prints and the latest available Greeks for an exact contract ID.
+- `find-dark-pool-trades` — find recent large dark-pool prints market-wide or for one US ticker.
+- `find-congress-trades` — find recent, late, or politician-specific US congressional trade disclosures.
+- `get-market-tide` — read broad US options-flow direction and the symbols driving the latest market snapshot.
+- `get-sector-flow-snapshot` — compare bullish and bearish options flow across the fixed eleven-sector universe.
+- `find-technical-setups` — scan a supported US stock universe with one of six fixed technical-setup presets and return at most 25 evidence-backed matches.
 
-### Event context
+### Repeatable workflows
 
 - `get-stock-event-context` — build a bounded briefing from recent company events, analyst actions, and upcoming earnings.
+- `generate-market-briefing` — build a bounded latest-available US market briefing across major indexes, breadth, sectors, movers, events, news, activity, and technical context.
+- `analyze-portfolio-risk` — analyze 1–15 positive long USD positions in active US companies or ADRs for concentration, correlation, volatility, earnings, and options-risk facts without caching the portfolio result.
+- `analyze-earnings` — review one company’s upcoming earnings, bounded history, surprise statistics, close-to-close reactions, expectations, and optional IV-based event risk.
+- `suggest-options-strategy` — build up to three bounded defined-risk option structures for one exact US stock, ADR, or ETF, with quote-derived pricing only when every leg has coherent bid and ask data.
+- `track-smart-money` — compare bounded options, dark-pool, Congress, insider, and quarterly 13F evidence for one exact US company or ADR without netting incompatible units.
+- `analyze-sector-rotation` — rank the fixed eleven US GICS sector ETF proxies against SPY using adjusted 5, 21, and 63 trading-day evidence.
+- `validate-trading-idea` — run one of six fixed long-only daily strategy presets across three bounded variants with chronological development and holdout results.
+- `screen-stocks` — apply ordered AND filters from the fixed fundamental, sector, and 1d technical registry to a canonical US index universe.
+- `detect-market-regime` — classify the current US market from five bounded dimensions while returning insufficient when required trend, VIX, or breadth evidence is unavailable.
+- `optimize-portfolio` — compare a deterministic long-only historical model scenario with current weights under explicit max-weight and turnover constraints without caching the portfolio result.
 
 See the [full MCP tool documentation](https://pineify.app/mcp) for inputs, limits, and examples.
 
