@@ -1,5 +1,7 @@
 # Pineify MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pineifyapp-pineify-mcp-b76c56bf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pineifyapp-pineify-mcp-b76c56bf)
+
 Official integration repository for [Pineify MCP](https://pineify.app/mcp), a hosted read-only MCP server for trading-code validation and financial market research.
 
 Pineify MCP gives MCP-compatible AI clients access to structured, read-only financial tools. The hosted service is operated by Pineify; this repository contains public documentation and client configuration examples, not the hosted backend implementation.
